@@ -6,6 +6,45 @@
 <link rel="icon" href="logo.png"><link rel="stylesheet" href="styles.css">
 <style>
 .legal{font-size:13px;opacity:.75;margin:10px 0 0}
+.mw-tabs{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.mw-tabs button{padding:8px 16px;border-radius:999px;border:1px solid #888;background:transparent;color:inherit;cursor:pointer}
+.mw-tabs button.on{background:#ffc400;color:#111;border-color:#ffc400}
+.mw-desk{max-width:1040px;margin:18px auto;min-height:130px;position:relative}
+.mw-win{background:#fff;color:#1d1d1f;border-radius:12px;box-shadow:0 24px 70px rgba(0,0,0,.45);overflow:hidden;transition:.3s;transform-origin:50% 100%;text-align:left}
+.mw-win.mini{transform:scale(.05) translateY(900px);opacity:0;pointer-events:none;height:0}
+.mw-win.shut{display:none}
+.mw-win.full{position:fixed;inset:10px;z-index:999;display:flex;flex-direction:column}
+.mw-win.full .mw-body{flex:1;height:auto}
+.mw-bar{display:flex;align-items:center;gap:12px;padding:10px 12px;background:#e9e9ec;border-bottom:1px solid #d0d0d4}
+.mw-dots{display:flex;gap:8px}
+.mw-dots button{width:13px;height:13px;border-radius:50%;border:0;padding:0;font:700 10px/13px sans-serif;color:transparent;cursor:pointer}
+.mw-dots:hover button{color:rgba(0,0,0,.55)}
+.mw-dots .r{background:#ff5f57}.mw-dots .y{background:#febc2e}.mw-dots .g{background:#28c840}
+.mw-url{flex:1;background:#fff;border-radius:6px;padding:4px 10px;font-size:12px;color:#555;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mw-ctl button{margin-left:6px;padding:4px 10px;border:1px solid #c4c4c8;border-radius:6px;background:#fff;font-size:12px;cursor:pointer}
+.mw-body{display:flex;height:450px}
+.mw-stage{flex:1;position:relative;overflow:hidden;background:#fff}
+.pgw{display:flex;height:100%}
+.pgw nav{width:150px;background:#f3f3f5;padding:12px;display:flex;flex-direction:column;gap:6px}
+.pgw nav a{color:#333;text-decoration:none;padding:6px 8px;border-radius:6px;font-size:14px}
+.pgw main{flex:1;padding:18px;display:flex;flex-direction:column;gap:10px;align-items:flex-start;font-size:14px}
+.pgw h3,.pgw p{margin:0}
+.pgw input[type=text],.pgw select{padding:7px;border:1px solid #bbb;border-radius:6px;font-size:14px;min-width:230px}
+.bt{padding:8px 14px;border:0;border-radius:8px;background:#e5e5ea;font-size:14px;cursor:pointer}
+.ck{display:inline-flex;gap:6px;font-size:14px;cursor:pointer;margin-right:12px}
+.mw-ring{position:absolute;border:3px solid #ffc400;border-radius:10px;box-shadow:0 0 0 9999px rgba(0,0,0,.5);pointer-events:none;transition:.25s;display:none}
+.mw-chat{width:310px;border-left:1px solid #d0d0d4;display:flex;flex-direction:column;background:#f7f7f9}
+.mw-ch{padding:10px 12px;border-bottom:1px solid #e0e0e4;font-size:13px;background:#fff}
+.mw-ch b{display:block;font-size:14px}
+.mw-pb{height:4px;background:#e0e0e4;border-radius:2px;margin-top:6px}.mw-pb i{display:block;height:100%;width:0;background:#ffc400;border-radius:2px;transition:.3s}
+.mw-msgs{flex:1;overflow:auto;padding:12px;display:flex;flex-direction:column;gap:8px}
+.bub{max-width:88%;padding:8px 11px;border-radius:14px;font-size:13.5px;line-height:1.35}
+.bub.bot{background:#fff;border:1px solid #e0e0e4;align-self:flex-start}
+.bub.me{background:#0a84ff;color:#fff;align-self:flex-end}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chips button{padding:6px 12px;border-radius:999px;border:1px solid #0a84ff;background:#fff;color:#0a84ff;font-size:13px;cursor:pointer}
+.mw-inp{display:flex;gap:6px;padding:8px;border-top:1px solid #e0e0e4}.mw-inp input{flex:1;padding:7px;border:1px solid #ccc;border-radius:999px}.mw-inp button{border:0;border-radius:999px;background:#ccc;color:#fff;padding:0 12px}
+.mw-empty{text-align:center;padding:30px}.mw-empty button{padding:8px 16px;border-radius:8px;border:0;background:#ffc400;cursor:pointer}
+@media(max-width:760px){.mw-body{flex-direction:column;height:auto}.mw-stage{height:380px;flex:none}.mw-chat{width:auto;height:320px;border-left:0;border-top:1px solid #d0d0d4}}
 </style></head>
 <body>
 <!-- © 2026 NextTap. All rights reserved. -->
@@ -29,22 +68,22 @@
 <p class="src">Sources: U.S. Census Bureau 2024; Pew Research 2025; AARP; Gartner 2019 (dated). Applying AARP's 50+ figure to 65+ is an extrapolation. Statistics © their respective sources; selection and presentation © 2026 NextTap.</p></section>
  
 <section id="how" class="how"><div class="steps">
-<div class="step" data-s="1"><h3>Ask in your own words.</h3><p>Type or speak, in any of 90+ languages. "Cancel my subscription." "Freeze my card."</p></div>
+<div class="step" data-s="1"><h3>Ask in your own words.</h3><p>Type or speak, in any of 90+ languages. "Add my daughter to my plan." "Transfer my prescription."</p></div>
 <div class="step" data-s="2"><h3>You say yes first.</h3><p>NextTap asks permission before it reads a page. Passwords and card numbers are never seen. Nothing is kept after you close it.</p></div>
 <div class="step" data-s="3"><h3>One circle. One tap.</h3><p>The rest of the screen fades. One button stays bright inside a clean outline, with a short note in your language. NextTap never clicks for you, and re-reads the screen after every tap.</p></div>
-<div class="step" data-s="4"><h3>It checks the result.</h3><p>NextTap only says "done" when the screen proves it, like "Your card is frozen." If it isn't sure, it says so and points you to a person.</p></div></div>
+<div class="step" data-s="4"><h3>It checks the result.</h3><p>NextTap only says "done" when the screen proves it, like "Maria has been added to your plan." If it isn't sure, it says so and points you to a person.</p></div></div>
 <div class="sticky"><div class="device" id="dev" data-s="1">
 <div class="app"><div class="ab">StreamBox</div><h5>Your membership</h5><p>Premium · billed monthly</p>
-<div class="b a1">Keep my plan at 50% off</div><div class="b a2">Pause instead</div><div class="b t">Cancel membership</div></div>
-<div class="ring"></div><div class="call"><b>Tap “Cancel membership”</b><small>The red button at the bottom.<br>Español: «Cancelar membresía»</small></div>
-<div class="sheet s1"><small>NextTap</small><div class="bubble">Cancel my subscription</div></div>
+<div class="b a1">Upgrade to Premium Plus</div><div class="b a2">Manage devices</div><div class="b t">Add a family member</div></div>
+<div class="ring"></div><div class="call"><b>Tap “Add a family member”</b><small>The bottom button.<br>Español: «Añadir un familiar»</small></div>
+<div class="sheet s1"><small>NextTap</small><div class="bubble">Add my daughter to my plan</div></div>
 <div class="sheet s2"><b>Can NextTap look at this page?</b><small>I never see passwords or card numbers.</small><span class="pill2">Yes, show me</span></div>
-<div class="sheet s4"><div class="okk">✓ Confirmed</div><small>“Your membership has been cancelled.”</small></div></div></div></section>
+<div class="sheet s4"><div class="okk">✓ Confirmed</div><small>“Maria has been added to your plan.”</small></div></div></div></section>
  
 <section id="langs" class="langs dark"><h2 class="reveal">Their language. Their screen.</h2>
 <p class="lead reveal">NextTap explains every step in the user's own language and shows the button's original name beside it, so they can match what they see and learn as they go.</p>
 <div class="marq reveal"><div class="track" id="mq"></div></div>
-<div class="ex reveal"><div><small>Español</small><p>Toque el botón «Cancelar» <i>("Cancel")</i></p></div><div><small>Tiếng Việt</small><p>Nhấn nút «Hủy» <i>("Cancel")</i></p></div><div dir="rtl"><small>العربية</small><p>اضغط على الزر «إلغاء» <i>("Cancel")</i></p></div><div><small>中文</small><p>点击“取消”按钮 <i>("Cancel")</i></p></div></div>
+<div class="ex reveal"><div><small>Español</small><p>Toque el botón «Continuar» <i>("Continue")</i></p></div><div><small>Tiếng Việt</small><p>Nhấn nút «Tiếp tục» <i>("Continue")</i></p></div><div dir="rtl"><small>العربية</small><p>اضغط على الزر «متابعة» <i>("Continue")</i></p></div><div><small>中文</small><p>点击“继续”按钮 <i>("Continue")</i></p></div></div>
 <p class="src">Illustrative examples of the guidance style. © 2026 NextTap.</p>
 <div class="grid3"><div class="reveal"><b>90+</b><span>languages, from Spanish and Chinese to Tigrinya, Haitian Creole and Samoan, with any other language typed in</span></div><div class="reveal"><b>28M+</b><span>U.S. residents speak English less than "very well"; about 63% of them speak Spanish</span></div><div class="reveal"><b>Voice</b><span>Speak the request, hear the step, in their language. Right-to-left layouts included.</span></div></div></section>
 <section id="features" class="feat"><h2 class="reveal">Built for the people everyone else forgot.</h2>
@@ -59,11 +98,17 @@
 <article class="reveal"><h4>Planned routes</h4><p>Familiar tasks run with zero AI calls. The AI checks in only when a screen looks different.</p></article></div></section>
  
 <section id="demo" class="demo"><h2 class="reveal">Try it. Two ways in.</h2>
-<p class="lead reveal">Same guidance engine. Pick how people meet it.</p>
-<div class="tabs" role="tablist"><button class="on" data-m="sdk">SDK: inside a partner's app</button><button data-m="ext">Chrome extension: any website</button></div>
-<p class="note" id="note"></p>
-<div class="demobox"><div class="top"><span id="chrome"></span><div class="ctl"><button id="lang">English</button><button id="restart">Restart</button></div></div>
-<div class="stage" id="stage"></div><div class="side"><div id="chat"></div><div class="meter" id="meter"></div></div></div>
+<p class="lead reveal">Same guidance engine. Pick how people meet it. Each task spans several screens with dropdowns, checklists and options.</p>
+<!-- Hidden stubs: kept only so script.js finds the element ids it expects -->
+<div hidden aria-hidden="true"><div class="tabs"><button data-m="sdk"></button><button data-m="ext"></button></div><p id="note"></p><span id="chrome"></span><button id="lang"></button><button id="restart"></button><div id="stage"></div><div id="chat"></div><div id="meter"></div></div>
+<div class="mw-tabs"><button class="on" data-mm="sdk">SDK: inside a partner's app</button><button data-mm="ext">Chrome extension: any website</button></div>
+<p class="note" id="mwNote" style="text-align:center"></p>
+<div class="mw-desk" id="mwDesk">
+<div class="mw-win" id="mwWin">
+<div class="mw-bar"><span class="mw-dots"><button class="r" data-w="close" aria-label="Close">×</button><button class="y" data-w="min" aria-label="Minimize">–</button><button class="g" data-w="max" aria-label="Maximize">+</button></span><div class="mw-url" id="mwUrl"></div><div class="mw-ctl"><button id="mwLang">English</button><button id="mwRestart">Restart</button></div></div>
+<div class="mw-body"><div class="mw-stage" id="mwStage"></div><div class="mw-ring" id="mwRing"></div>
+<aside class="mw-chat"><div class="mw-ch"><b>NextTap</b><span id="mwStep">Ready</span><div class="mw-pb"><i id="mwBar"></i></div></div><div class="mw-msgs" id="mwMsgs"></div><div class="mw-inp"><input disabled placeholder="Type a message…"><button disabled>Send</button></div></aside></div></div>
+<div class="mw-empty" id="mwEmpty" hidden><p id="mwEmptyT"></p><button id="mwOpen">Reopen window</button></div></div>
 <p class="legal reveal">Demo and interface design © 2026 NextTap.</p></section>
  
 <section id="roi" class="roi dark"><h2 class="reveal">Partners keep most of the savings.</h2>
@@ -87,4 +132,81 @@
 <a class="cta" href="#" id="pilotBtn">Request a pilot</a>
 <footer><p>© 2026 NextTap. All rights reserved. The NextTap name, logo, website design and content are the property of NextTap.</p>
 <p>NextTap is a pre-revenue prototype. Market figures come from Census, Pew, AARP, Gartner and other sources named in our plan. Revenue figures are illustrative assumptions to be validated in pilots.</p></footer>
-<script src="script.js"></script></body></html>
+<script src="script.js"></script>
+<script>
+(function(){
+const $=id=>document.getElementById(id),stg=$('mwStage'),ring=$('mwRing'),msgs=$('mwMsgs'),win=$('mwWin');
+const A=(t,g)=>`<a href="#"${g?` data-g="${g}"`:''}>${t}</a>`,B=(t,g)=>`<button class="bt"${g?` data-g="${g}"`:''}>${t}</button>`;
+const L=(t,g,ty,n)=>`<label class="ck"${g?` data-g="${g}"`:''}><input type="${ty||'checkbox'}" name="${n||t}"> ${t}</label>`;
+const O=(h,a)=>`<option value="">${h}</option>`+a.map(x=>`<option>${x}</option>`).join('');
+const P=(m,b)=>`<div class="pgw"><nav>${m}</nav><main>${b}</main></div>`;
+const M1=A('Profile')+A('Plan &amp; Billing','bill')+A('Devices')+A('Help'),M2=A('Appointments')+A('Medications','med')+A('Messages')+A('Billing');
+const S={
+sdk:{site:'StreamBox',url:'streambox.com/account',note:'SDK mode: NextTap is built into the partner’s own app (here, StreamBox).',
+ask:['Add my daughter to my plan','Añadir a mi hija a mi plan'],done:'Maria has been added to your plan.',
+p:{home:P(M1,'<h3>Welcome back, Rosa</h3><p>Premium plan · 2 devices</p>'),
+plan:P(M1,'<h3>Plan &amp; Billing</h3><p>Premium · $15.99/mo</p>'+B('Change plan')+B('Payment method')+B('Manage members','mem')),
+mem:P(M1,'<h3>Members</h3><p>Rosa (owner)</p>'+B('Transfer ownership')+B('Add member','add')),
+form:P(M1,'<h3>Add member</h3><input type="text" data-g="nm" placeholder="Name (type Maria)"><select data-g="rel">'+O('Relationship…',['Spouse','Son','Daughter','Parent'])+'</select><div>'+L('Adult','','radio','t')+L('Teen (13–17)','teen','radio','t')+L('Kids','','radio','t')+'</div>'+B('Next','nx')),
+perm:P(M1,'<h3>Profile settings</h3><select data-g="rate">'+O('Content rating…',['G','PG','PG-13','R'])+'</select><div>'+L('Allow downloads')+L('Allow purchases')+'</div><div>'+L('Show in “Who’s watching”','who')+L('Share watch history')+'</div>'+B('Continue','ct')),
+rev:P(M1,'<h3>Review</h3><p>Maria · Daughter · Teen · PG-13 · visible in “Who’s watching”</p>'+B('Confirm and add','ok')),
+done:P(M1,'<h3>✓ Maria has been added to your plan.</h3>')},
+s:[['home','bill','click','','Tap “Plan & Billing” in the left menu.','Toque «Plan y facturación» en el menú izquierdo. ("Plan & Billing")'],
+['plan','mem','click','','Tap “Manage members”.','Toque «Administrar miembros». ("Manage members")'],
+['mem','add','click','','Tap “Add member”, not “Transfer ownership”.','Toque «Añadir miembro», no «Transferir propiedad». ("Add member")'],
+['form','nm','text','','Type her name in the first box.','Escriba su nombre en la primera casilla.'],
+['form','rel','sel','Daughter','Open the Relationship list and choose “Daughter”.','Abra la lista «Relación» y elija «Hija». ("Daughter")'],
+['form','teen','check','','Select “Teen (13–17)”.','Seleccione «Adolescente (13–17)». ("Teen")'],
+['form','nx','click','','Tap “Next”.','Toque «Siguiente». ("Next")'],
+['perm','rate','sel','PG-13','Open the rating list and choose “PG-13”.','Abra la lista de clasificación y elija «PG-13».'],
+['perm','who','check','','Tick “Show in Who’s watching”. Leave “Allow purchases” unticked unless you want her to spend.','Marque «Mostrar en “¿Quién está viendo?”». Deje «Permitir compras» sin marcar.'],
+['perm','ct','click','','Tap “Continue”.','Toque «Continuar». ("Continue")'],
+['rev','ok','click','','Check the summary, then tap “Confirm and add”.','Revise el resumen y toque «Confirmar y añadir». ("Confirm and add")']]},
+ext:{site:'CityHealth Patient Portal',url:'portal.cityhealth.org',note:'Extension mode: NextTap opens beside any website, with no partner integration.',
+ask:['Transfer my prescription to a new pharmacy','Transferir mi receta a otra farmacia'],done:'Your transfer request was sent.',
+p:{home:P(M2,'<h3>Hello, Rosa</h3><p>Next visit: Jan 14</p>'),
+meds:P(M2,'<h3>Medications</h3><div>'+L('Lisinopril 10 mg','m1')+'</div><div>'+L('Metformin 500 mg')+'</div><div>'+L('Atorvastatin 20 mg')+'</div>'+B('Transfer selected','go')),
+pharm:P(M2,'<h3>New pharmacy</h3><select data-g="st">'+O('State…',['Delaware','Maryland','Virginia'])+'</select><select data-g="ph">'+O('Pharmacy…',['Greenway Pharmacy, Main St','Greenway Pharmacy, Oak Ave','Harbor Drug'])+'</select><div>'+L('Home delivery','','radio','d')+L('Pick up','pick','radio','d')+'</div>'+B('Next','nx')),
+conf:P(M2,'<h3>Confirm</h3>'+L('I authorize release of my prescription records','au')+B('Submit request','ok')),
+done:P(M2,'<h3>✓ Your transfer request was sent.</h3>')},
+s:[['home','med','click','','Tap “Medications” in the left menu.','Toque «Medicamentos» en el menú izquierdo. ("Medications")'],
+['meds','m1','check','','Tick “Lisinopril 10 mg” only.','Marque solo «Lisinopril 10 mg».'],
+['meds','go','click','','Tap “Transfer selected”.','Toque «Transferir seleccionados». ("Transfer selected")'],
+['pharm','st','sel','Maryland','Open the State list and choose “Maryland”.','Abra la lista «Estado» y elija «Maryland».'],
+['pharm','ph','sel','Greenway Pharmacy, Main St','Now choose “Greenway Pharmacy, Main St”.','Ahora elija «Greenway Pharmacy, Main St».'],
+['pharm','pick','check','','Select “Pick up”.','Seleccione «Pick up» (recoger). ("Pick up")'],
+['pharm','nx','click','','Tap “Next”.','Toque «Siguiente». ("Next")'],
+['conf','au','check','','Read the notice, then tick the authorization box.','Lea el aviso y marque la casilla de autorización.'],
+['conf','ok','click','','Tap “Submit request”.','Toque «Enviar solicitud». ("Submit request")']]}};
+let m='sdk',i=0,scr='',ph='ask',lang=0,t;
+const D=()=>S[m],cur=()=>D().s[i],G=g=>stg.querySelector('[data-g="'+g+'"]');
+function say(w,x,chips){const d=document.createElement('div');d.className='bub '+w;d.textContent=x;msgs.appendChild(d);
+if(chips){const c=document.createElement('div');c.className='chips';chips.forEach(([l,f])=>{const b=document.createElement('button');b.textContent=l;b.onclick=()=>{c.remove();f()};c.appendChild(b)});msgs.appendChild(c)}
+msgs.scrollTop=msgs.scrollHeight}
+function show(s){scr=s;stg.innerHTML=D().p[s];ring.style.display='none'}
+function place(){if(ph!=='go'){ring.style.display='none';return}const e=G(cur()[1]);if(!e)return;const a=e.getBoundingClientRect(),b=stg.getBoundingClientRect();
+Object.assign(ring.style,{display:'block',left:(stg.offsetLeft+a.left-b.left-5)+'px',top:(stg.offsetTop+a.top-b.top-5)+'px',width:(a.width+10)+'px',height:(a.height+10)+'px'})}
+function guide(){const s=cur(),n=D().s.length;$('mwStep').textContent='Step '+(i+1)+' of '+n;$('mwBar').style.width=(i/n*100)+'%';say('bot',(i+1)+'/'+n+' · '+s[4+lang]);place()}
+function adv(){ring.style.display='none';ph='wait';say('bot',lang?'Listo. Releyendo la pantalla…':'Got it. Re-reading the screen…');
+setTimeout(()=>{i++;if(i>=D().s.length){show('done');$('mwBar').style.width='100%';$('mwStep').textContent='Done';say('bot','✓ Confirmed: “'+D().done+'” It’s on the screen, so I know it worked.');ph='end';return}
+if(cur()[0]!==scr)show(cur()[0]);ph='go';guide()},550)}
+function start(){clearTimeout(t);i=0;ph='ask';msgs.innerHTML='';$('mwUrl').textContent='🔒 '+D().url;$('mwNote').textContent=D().note;$('mwStep').textContent='Ready';$('mwBar').style.width='0';show(D().s[0][0]);
+say('bot','Hi, I’m NextTap. What would you like to do on '+D().site+'?',[[D().ask[lang],()=>{say('me',D().ask[lang]);say('bot',lang?'¿Puedo mirar esta página? Nunca veo contraseñas ni números de tarjeta.':'May I look at this page? I never see passwords or card numbers.',[[lang?'Sí, muéstrame':'Yes, show me',()=>{say('me',lang?'Sí, muéstrame':'Yes, show me');ph='go';guide()}],[lang?'No, gracias':'No thanks',()=>say('bot','No problem. I won’t read the page.')]])}]])}
+stg.addEventListener('click',e=>{if(ph==='wait'){e.preventDefault();e.stopPropagation();return}if(ph!=='go'){if(e.target.closest('a,button'))e.preventDefault();return}
+const s=cur(),x=e.target.closest('[data-g]');if(!x||x.dataset.g!==s[1]){if(e.target.closest('a,button,input,select,label')){e.preventDefault();e.stopPropagation();say('bot',lang?'Esa no. Busque el borde brillante.':'Not that one. Look for the bright outline.')}return}
+if(s[2]==='click'){e.preventDefault();adv()}},true);
+stg.addEventListener('change',e=>{if(ph!=='go')return;const s=cur(),x=e.target.closest('[data-g]');if(!x||x.dataset.g!==s[1])return;
+if(s[2]==='check'&&e.target.checked)adv();else if(s[2]==='sel'){if(e.target.value===s[3])adv();else say('bot',(lang?'Casi. Elija «':'Almost. Choose “')+s[3]+(lang?'».':'”.'))}});
+stg.addEventListener('input',e=>{if(ph!=='go'||cur()[2]!=='text'||e.target.value.length<3)return;clearTimeout(t);t=setTimeout(()=>{if(ph==='go'&&cur()[2]==='text')adv()},900)});
+window.addEventListener('resize',place);
+document.querySelectorAll('[data-mm]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-mm]').forEach(x=>x.classList.toggle('on',x===b));m=b.dataset.mm;start()});
+$('mwRestart').onclick=start;$('mwLang').onclick=()=>{lang=1-lang;$('mwLang').textContent=lang?'Español':'English';if(ph==='go')guide();else start()};
+function dock(){$('mwEmpty').hidden=false}
+document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{const w=b.dataset.w;
+if(w==='close'){win.classList.remove('full');win.classList.add('shut');$('mwEmptyT').textContent='Window closed.';$('mwOpen').textContent='Reopen window';dock()}
+if(w==='min'){win.classList.remove('full');win.classList.add('mini');$('mwEmptyT').textContent='Window minimized to the Dock.';$('mwOpen').textContent='🪟 Restore from Dock';dock()}
+if(w==='max'){win.classList.toggle('full');setTimeout(place,50)}});
+$('mwOpen').onclick=()=>{win.classList.remove('shut','mini');$('mwEmpty').hidden=true;if(win.classList.contains('shut'))start();setTimeout(place,350)};
+start();
+})();
+</script></body></html>
