@@ -22,18 +22,33 @@
 .mw-dots .r{background:#ff5f57}.mw-dots .y{background:#febc2e}.mw-dots .g{background:#28c840}
 .mw-url{flex:1;background:#fff;border-radius:6px;padding:4px 10px;font-size:12px;color:#555;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mw-ctl button{margin-left:6px;padding:4px 10px;border:1px solid #c4c4c8;border-radius:6px;background:#fff;font-size:12px;cursor:pointer}
-.mw-body{display:flex;height:450px}
-.mw-stage{flex:1;position:relative;overflow:hidden;background:#fff}
-.pgw{display:flex;height:100%}
-.pgw nav{width:150px;background:#f3f3f5;padding:12px;display:flex;flex-direction:column;gap:6px}
-.pgw nav a{color:#333;text-decoration:none;padding:6px 8px;border-radius:6px;font-size:14px}
-.pgw main{flex:1;padding:18px;display:flex;flex-direction:column;gap:10px;align-items:flex-start;font-size:14px}
-.pgw h3,.pgw p{margin:0}
-.pgw input[type=text],.pgw select{padding:7px;border:1px solid #bbb;border-radius:6px;font-size:14px;min-width:230px}
-.bt{padding:8px 14px;border:0;border-radius:8px;background:#e5e5ea;font-size:14px;cursor:pointer}
-.ck{display:inline-flex;gap:6px;font-size:14px;cursor:pointer;margin-right:12px}
-.mw-ring{position:absolute;border:3px solid #ffc400;border-radius:10px;box-shadow:0 0 0 9999px rgba(0,0,0,.5);pointer-events:none;transition:.25s;display:none}
-.mw-chat{width:310px;border-left:1px solid #d0d0d4;display:flex;flex-direction:column;background:#f7f7f9}
+.mw-body{position:relative;height:470px;overflow:hidden}
+.mw-stage{position:absolute;inset:0}
+.site{height:100%;display:flex;flex-direction:column;background:var(--bg);color:var(--tx);font:14px/1.4 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.site.sb{--bg:#0e1016;--sf:#181b25;--tx:#f2f3f7;--mu:#9aa0b4;--ac:#e5484d;--ac2:#ff8a5c;--bd:#272b3a}
+.site.ch{--bg:#eef6f7;--sf:#fff;--tx:#12333a;--mu:#5d7a80;--ac:#0e9fa3;--ac2:#35c4a6;--bd:#d9e8ea}
+.hd{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:var(--sf);border-bottom:1px solid var(--bd)}
+.lg{font-weight:800;font-size:18px;letter-spacing:-.02em;background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.av{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;display:grid;place-items:center;font-weight:700}
+.pgw{flex:1;display:flex;min-height:0;padding-right:330px}
+.sx{width:172px;padding:14px 10px;display:flex;flex-direction:column;gap:4px;border-right:1px solid var(--bd);background:var(--sf)}
+.sx a{display:flex;gap:10px;align-items:center;color:var(--mu);text-decoration:none;padding:9px 10px;border-radius:10px;font-weight:500}
+.sx a i{font-style:normal;width:20px;text-align:center}
+.sx a:first-child{background:color-mix(in srgb,var(--ac) 15%,transparent);color:var(--tx)}
+.mx{flex:1;padding:18px;overflow:auto}
+.cd{background:var(--sf);border:1px solid var(--bd);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:12px;align-items:flex-start;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+.cd h3{margin:0;font-size:21px;letter-spacing:-.02em}.cd p{margin:0;color:var(--mu)}
+.cd input[type=text],.cd select{padding:10px 12px;border:1px solid var(--bd);border-radius:10px;font-size:14px;min-width:240px;background:var(--bg);color:var(--tx)}
+.bt{padding:10px 20px;border:0;border-radius:999px;background:linear-gradient(90deg,var(--ac),var(--ac2));color:#fff;font-weight:600;font-size:14px;cursor:pointer}
+.bt:not([data-g]){background:transparent;border:1px solid var(--bd);color:var(--tx)}
+.ck{display:inline-flex;gap:8px;align-items:center;padding:8px 12px;border:1px solid var(--bd);border-radius:10px;font-size:14px;cursor:pointer;background:var(--bg);margin:0 8px 4px 0}
+.ck input{accent-color:var(--ac)}.ck:has(input:checked){border-color:var(--ac)}
+.tl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%}
+.tl i{aspect-ratio:16/10;border-radius:12px;background:linear-gradient(160deg,#6a5cff,#e5484d)}
+.tl i:nth-child(2){background:linear-gradient(160deg,#00c6a7,#1e4bd8)}.tl i:nth-child(3){background:linear-gradient(160deg,#ffb347,#ff5e62)}
+.ch .tl i{background:linear-gradient(160deg,#35c4a6,#0e9fa3)}.ch .tl i:nth-child(2){background:linear-gradient(160deg,#7cc7ff,#3b82f6)}.ch .tl i:nth-child(3){background:linear-gradient(160deg,#ffd29a,#ff9f6b)}
+.mw-ring{position:absolute;border:3px solid #ffc400;border-radius:10px;box-shadow:0 0 0 9999px rgba(0,0,0,.5);pointer-events:none;transition:.25s;display:none;z-index:2}
+.mw-chat{position:absolute;z-index:3;right:14px;bottom:14px;top:64px;width:300px;border-radius:18px;border:1px solid #cfcfd4;box-shadow:0 14px 44px rgba(0,0,0,.4);overflow:hidden;display:flex;flex-direction:column;background:#f7f7f9}
 .mw-ch{padding:10px 12px;border-bottom:1px solid #e0e0e4;font-size:13px;background:#fff}
 .mw-ch b{display:block;font-size:14px}
 .mw-pb{height:4px;background:#e0e0e4;border-radius:2px;margin-top:6px}.mw-pb i{display:block;height:100%;width:0;background:#ffc400;border-radius:2px;transition:.3s}
@@ -44,7 +59,7 @@
 .chips{display:flex;gap:6px;flex-wrap:wrap}.chips button{padding:6px 12px;border-radius:999px;border:1px solid #0a84ff;background:#fff;color:#0a84ff;font-size:13px;cursor:pointer}
 .mw-inp{display:flex;gap:6px;padding:8px;border-top:1px solid #e0e0e4}.mw-inp input{flex:1;padding:7px;border:1px solid #ccc;border-radius:999px}.mw-inp button{border:0;border-radius:999px;background:#ccc;color:#fff;padding:0 12px}
 .mw-empty{text-align:center;padding:30px}.mw-empty button{padding:8px 16px;border-radius:8px;border:0;background:#ffc400;cursor:pointer}
-@media(max-width:760px){.mw-body{flex-direction:column;height:auto}.mw-stage{height:380px;flex:none}.mw-chat{width:auto;height:320px;border-left:0;border-top:1px solid #d0d0d4}}
+@media(max-width:760px){.mw-body{height:auto}.mw-stage{position:relative;height:400px}.mw-chat{position:relative;inset:auto;margin:12px auto;width:calc(100% - 24px);height:340px}.pgw{padding-right:0}.sx{width:120px}}
 </style></head>
 <body>
 <!-- © 2026 NextTap. All rights reserved. -->
@@ -106,7 +121,7 @@
 <div class="mw-desk" id="mwDesk">
 <div class="mw-win" id="mwWin">
 <div class="mw-bar"><span class="mw-dots"><button class="r" data-w="close" aria-label="Close">×</button><button class="y" data-w="min" aria-label="Minimize">–</button><button class="g" data-w="max" aria-label="Maximize">+</button></span><div class="mw-url" id="mwUrl"></div><div class="mw-ctl"><button id="mwLang">English</button><button id="mwRestart">Restart</button></div></div>
-<div class="mw-body"><div class="mw-stage" id="mwStage"></div><div class="mw-ring" id="mwRing"></div>
+<div class="mw-body" id="mwBody"><div class="mw-stage" id="mwStage"></div><div class="mw-ring" id="mwRing"></div>
 <aside class="mw-chat"><div class="mw-ch"><b>NextTap</b><span id="mwStep">Ready</span><div class="mw-pb"><i id="mwBar"></i></div></div><div class="mw-msgs" id="mwMsgs"></div><div class="mw-inp"><input disabled placeholder="Type a message…"><button disabled>Send</button></div></aside></div></div>
 <div class="mw-empty" id="mwEmpty" hidden><p id="mwEmptyT"></p><button id="mwOpen">Reopen window</button></div></div>
 <p class="legal reveal">Demo and interface design © 2026 NextTap.</p></section>
@@ -136,15 +151,15 @@
 <script>
 (function(){
 const $=id=>document.getElementById(id),stg=$('mwStage'),ring=$('mwRing'),msgs=$('mwMsgs'),win=$('mwWin');
-const A=(t,g)=>`<a href="#"${g?` data-g="${g}"`:''}>${t}</a>`,B=(t,g)=>`<button class="bt"${g?` data-g="${g}"`:''}>${t}</button>`;
+const IC={'Profile':'👤','Plan &amp; Billing':'💳','Devices':'📺','Help':'💬','Appointments':'📅','Medications':'💊','Messages':'✉️','Billing':'🧾'};const A=(t,g)=>`<a href="#"${g?` data-g="${g}"`:''}>${'<i>'+(IC[t]||'•')+'</i>'+t}</a>`,B=(t,g)=>`<button class="bt"${g?` data-g="${g}"`:''}>${t}</button>`;
 const L=(t,g,ty,n)=>`<label class="ck"${g?` data-g="${g}"`:''}><input type="${ty||'checkbox'}" name="${n||t}"> ${t}</label>`;
 const O=(h,a)=>`<option value="">${h}</option>`+a.map(x=>`<option>${x}</option>`).join('');
-const P=(m,b)=>`<div class="pgw"><nav>${m}</nav><main>${b}</main></div>`;
+const P=(m,b)=>{const k=m===M1;return `<div class="site ${k?'sb':'ch'}"><div class="hd"><span class="lg">${k?'▶ StreamBox':'✚ CityHealth'}</span><span class="av">R</span></div><div class="pgw"><div class="sx">${m}</div><div class="mx"><div class="cd">${b}</div></div></div></div>`};
 const M1=A('Profile')+A('Plan &amp; Billing','bill')+A('Devices')+A('Help'),M2=A('Appointments')+A('Medications','med')+A('Messages')+A('Billing');
 const S={
 sdk:{site:'StreamBox',url:'streambox.com/account',note:'SDK mode: NextTap is built into the partner’s own app (here, StreamBox).',
 ask:['Add my daughter to my plan','Añadir a mi hija a mi plan'],done:'Maria has been added to your plan.',
-p:{home:P(M1,'<h3>Welcome back, Rosa</h3><p>Premium plan · 2 devices</p>'),
+p:{home:P(M1,'<h3>Welcome back, Rosa</h3><p>Premium plan · 2 devices · Continue watching</p><div class="tl"><i></i><i></i><i></i></div>'),
 plan:P(M1,'<h3>Plan &amp; Billing</h3><p>Premium · $15.99/mo</p>'+B('Change plan')+B('Payment method')+B('Manage members','mem')),
 mem:P(M1,'<h3>Members</h3><p>Rosa (owner)</p>'+B('Transfer ownership')+B('Add member','add')),
 form:P(M1,'<h3>Add member</h3><input type="text" data-g="nm" placeholder="Name (type Maria)"><select data-g="rel">'+O('Relationship…',['Spouse','Son','Daughter','Parent'])+'</select><div>'+L('Adult','','radio','t')+L('Teen (13–17)','teen','radio','t')+L('Kids','','radio','t')+'</div>'+B('Next','nx')),
@@ -164,7 +179,7 @@ s:[['home','bill','click','','Tap “Plan & Billing” in the left menu.','Toque
 ['rev','ok','click','','Check the summary, then tap “Confirm and add”.','Revise el resumen y toque «Confirmar y añadir». ("Confirm and add")']]},
 ext:{site:'CityHealth Patient Portal',url:'portal.cityhealth.org',note:'Extension mode: NextTap opens beside any website, with no partner integration.',
 ask:['Transfer my prescription to a new pharmacy','Transferir mi receta a otra farmacia'],done:'Your transfer request was sent.',
-p:{home:P(M2,'<h3>Hello, Rosa</h3><p>Next visit: Jan 14</p>'),
+p:{home:P(M2,'<h3>Hello, Rosa 👋</h3><p>Next visit: Jan 14 with Dr. Patel · 2 refills due</p><div class="tl"><i></i><i></i><i></i></div>'),
 meds:P(M2,'<h3>Medications</h3><div>'+L('Lisinopril 10 mg','m1')+'</div><div>'+L('Metformin 500 mg')+'</div><div>'+L('Atorvastatin 20 mg')+'</div>'+B('Transfer selected','go')),
 pharm:P(M2,'<h3>New pharmacy</h3><select data-g="st">'+O('State…',['Delaware','Maryland','Virginia'])+'</select><select data-g="ph">'+O('Pharmacy…',['Greenway Pharmacy, Main St','Greenway Pharmacy, Oak Ave','Harbor Drug'])+'</select><div>'+L('Home delivery','','radio','d')+L('Pick up','pick','radio','d')+'</div>'+B('Next','nx')),
 conf:P(M2,'<h3>Confirm</h3>'+L('I authorize release of my prescription records','au')+B('Submit request','ok')),
@@ -184,8 +199,8 @@ function say(w,x,chips){const d=document.createElement('div');d.className='bub '
 if(chips){const c=document.createElement('div');c.className='chips';chips.forEach(([l,f])=>{const b=document.createElement('button');b.textContent=l;b.onclick=()=>{c.remove();f()};c.appendChild(b)});msgs.appendChild(c)}
 msgs.scrollTop=msgs.scrollHeight}
 function show(s){scr=s;stg.innerHTML=D().p[s];ring.style.display='none'}
-function place(){if(ph!=='go'){ring.style.display='none';return}const e=G(cur()[1]);if(!e)return;const a=e.getBoundingClientRect(),b=stg.getBoundingClientRect();
-Object.assign(ring.style,{display:'block',left:(stg.offsetLeft+a.left-b.left-5)+'px',top:(stg.offsetTop+a.top-b.top-5)+'px',width:(a.width+10)+'px',height:(a.height+10)+'px'})}
+function place(){if(ph!=='go'){ring.style.display='none';return}const e=G(cur()[1]);if(!e)return;const a=e.getBoundingClientRect();
+const bb=$('mwBody').getBoundingClientRect();Object.assign(ring.style,{display:'block',left:(a.left-bb.left-5)+'px',top:(a.top-bb.top-5)+'px',width:(a.width+10)+'px',height:(a.height+10)+'px'})}
 function guide(){const s=cur(),n=D().s.length;$('mwStep').textContent='Step '+(i+1)+' of '+n;$('mwBar').style.width=(i/n*100)+'%';say('bot',(i+1)+'/'+n+' · '+s[4+lang]);place()}
 function adv(){ring.style.display='none';ph='wait';say('bot',lang?'Listo. Releyendo la pantalla…':'Got it. Re-reading the screen…');
 setTimeout(()=>{i++;if(i>=D().s.length){show('done');$('mwBar').style.width='100%';$('mwStep').textContent='Done';say('bot','✓ Confirmed: “'+D().done+'” It’s on the screen, so I know it worked.');ph='end';return}
